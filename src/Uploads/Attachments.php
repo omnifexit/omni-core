@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
 class Attachments
 {
     public const array EXTENSIONS = [
-        'pdf', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'zip', 'html', 'htm',
+        'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'zip', 'html', 'htm',
     ];
 
     public const int MAX_KILOBYTES = 10240;
