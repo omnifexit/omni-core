@@ -16,6 +16,17 @@ it('allows the usual files and html', function (string $name, string $content) {
     ['notes.txt', 'Hello'],
 ]);
 
+it('allows a powerpoint presentation', function () {
+    $path = tempnam(sys_get_temp_dir(), 'upload');
+    $zip = new ZipArchive;
+    $zip->open($path, ZipArchive::OVERWRITE);
+    $zip->addFromString('[Content_Types].xml', '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/></Types>');
+    $zip->addFromString('ppt/presentation.xml', '<?xml version="1.0"?><p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"/>');
+    $zip->close();
+
+    expect(attachmentErrors(new UploadedFile($path, 'deck.pptx', null, null, true)))->toBe([]);
+});
+
 it('names the file that is not allowed', function () {
     $errors = attachmentErrors(UploadedFile::fake()->createWithContent('setup.exe', 'MZ'));
 
