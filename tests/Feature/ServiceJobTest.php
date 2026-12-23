@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Redis;
 use Omnifexit\OmniCore\Jobs\Ai\RunLocalPromptJob;
 use Omnifexit\OmniCore\Jobs\Mail\FetchMailsJob;
 use Omnifexit\OmniCore\Jobs\Mail\SendWelcomeEmailJob;
+use Omnifexit\OmniCore\Jobs\Marketing\SyncClientJob;
 use Omnifexit\OmniCore\Jobs\Message\SendDiscordMessageJob;
 use Omnifexit\OmniCore\Queue\DispatchStatus;
 
@@ -140,4 +141,18 @@ it('ignores a final failure when the handler has no failed() method', function (
     welcomeJob()->failed(new RuntimeException('x'));
 
     expect(true)->toBeTrue();
+});
+
+it('sends customers from OmniSales to OmniMarketing with their own key, unreadable on the queue', function () {
+    config()->set('omni-core.service', 'omnisales');
+    config()->set('queue.keys.omnisales-omnimarketing', queueKey());
+
+    $payload = serialize(new SyncClientJob(5, true, ['email' => 'jan@acme.test']));
+
+    expect($payload)->toContain(serialize('omnisales-omnimarketing'))
+        ->not->toContain('jan@acme.test')
+        ->and(unserialize($payload)->client['email'])->toBe('jan@acme.test');
+
+    config()->set('omni-core.service', 'omnidesk');
+    expect(fn () => serialize(new SyncClientJob(5, false)))->toThrow(LogicException::class, 'Allowed senders: omnisales.');
 });
