@@ -30,6 +30,7 @@ class MorningReportPartJob extends ServiceJob
         return [
             'omnidesk' => 'omnidesk-omnimessage',
             'omnisales' => 'omnisales-omnimessage',
+            'omnimarketing' => 'omnimarketing-omnimessage',
         ];
     }
 }

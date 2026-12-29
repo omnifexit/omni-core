@@ -27,6 +27,7 @@ class SendDiscordMessageJob extends ServiceJob
             'omniauth' => 'omniauth-omnimessage',
             'omnidesk' => 'omnidesk-omnimessage',
             'omnisales' => 'omnisales-omnimessage',
+            'omnimarketing' => 'omnimarketing-omnimessage',
             'omniai' => 'omniai-omnimessage',
         ];
     }
